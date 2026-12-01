@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MPPGCL Pro Hub • Reels, Book &amp; Boss Fight</title>
+  <meta name="theme-color" content="#090b16" />
+  <meta name="description" content="MPPGCL JE Mechanical Study Reels, Animated Diagrams, Boss Fight & Offline Real-Book PWA" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #090b16;
+      --surface: #121629;
+      --surface-2: #1a2038;
+      --border: rgba(148, 163, 184, 0.18);
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --pink: #ec4899;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+      --book-font: 15.5px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      padding-bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      background: rgba(9, 11, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      position: sticky; top: 0; z-index: 45;
+    }
+    .hdr-row {
+      max-width: 620px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0; box-shadow: 0 0 14px rgba(245,158,11,0.35);
+    }
+    .brand-title { font-size: 15px; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 1px; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .xp-pill {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; padding: 5px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    }
+    .pro-pill {
+      background: linear-gradient(135deg, #f59e0b, #facc15); color: #090b16;
+      border: none; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .pro-pill.owner { background: linear-gradient(135deg, #a855f7, #ec4899, #facc15); color: #fff; }
+
+    .container { max-width: 620px; margin: 0 auto; padding: 12px; }
+
+    /* Install Banner */
+    .install-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      border-radius: 14px; padding: 10px 13px; margin-bottom: 12px; font-size: 12px;
+    }
+    .install-banner.show { display: flex; }
+    .install-banner button {
+      background: #fff; color: #065f46; border: none; border-radius: 9px;
+      padding: 7px 13px; font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+
+    /* ================= TABS ================= */
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    /* ================= INSTAGRAM-STYLE STUDY REELS TAB ================= */
+    #tab-reels {
+      position: fixed;
+      top: calc(58px + env(safe-area-inset-top));
+      left: 0; right: 0;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      background: #000000;
+      z-index: 30;
+    }
+    .reels-topbar {
+      position: absolute; top: 8px; left: 10px; right: 10px; z-index: 35;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .reels-topbar::-webkit-scrollbar { display: none; }
+    .reel-pill {
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22); color: #e2e8f0;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    }
+    .reel-pill.active { background: var(--gold); color: #090b16; border-color: var(--gold); }
+
+    .reels-feed {
+      width: 100%; height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .reels-feed::-webkit-scrollbar { display: none; }
+
+    .reel-slide {
+      width: 100%; height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 50px 64px 20px 16px;
+      overflow: hidden;
+    }
+    .reel-inner {
+      max-width: 520px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: 100%; overflow-y: auto; scrollbar-width: none;
+    }
+    .reel-inner::-webkit-scrollbar { display: none; }
+
+    .reel-tag-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .reel-subj-tag {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      color: #fde047; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    }
+    .reel-type-tag {
+      background: rgba(236, 72, 153, 0.28); border: 1px solid rgba(236, 72, 153, 0.5);
+      color: #fbcfe8; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+    }
+    .reel-title {
+      font-size: 20px; font-weight: 900; line-height: 1.25; margin: 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .reel-meme-card {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 16px; padding: 13px 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .reel-meme-lbl {
+      font-size: 10px; font-weight: 900; color: #f472b6; letter-spacing: 0.7px;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .reel-meme-txt { font-size: 14.5px; font-weight: 800; line-height: 1.48; color: #ffffff; }
+
+    .reel-fact-card {
+      background: rgba(30, 41, 59, 0.75);
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 13px 13px 0;
+      padding: 10px 13px; font-size: 13.5px; line-height: 1.5; color: #e2e8f0;
+    }
+    .reel-trick-pill {
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 12px; padding: 9px 12px; font-size: 12.8px; font-weight: 700; color: #a7f3d0;
+      line-height: 1.45;
+    }
+
+    /* Quick 1-Tap Poll inside Reel */
+    .reel-poll {
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 14px; padding: 10px 12px;
+    }
+    .reel-poll-q { font-size: 12.5px; font-weight: 800; color: #fef08a; margin-bottom: 7px; }
+    .reel-poll-opt {
+      display: block; width: 100%; text-align: left;
+      padding: 7px 10px; margin-bottom: 5px; border-radius: 9px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .reel-poll-opt.ok { background: rgba(16,185,129,0.38); border-color: #34d399; color: #ecfdf5; }
+    .reel-poll-opt.no { background: rgba(239,68,68,0.35); border-color: #f87171; color: #fef2f2; }
+
+    /* Instagram-Style Right Action Column */
+    .reel-actions {
+      position: absolute; right: 10px; bottom: 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 36;
+    }
+    .ra-btn {
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; width: 44px; height: 44px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer;
+    }
+    .ra-btn.liked { background: rgba(236,72,153,0.4); border-color: #f472b6; }
+    .ra-btn.saved { background: rgba(250,204,21,0.3); border-color: #facc15; }
+    .ra-lbl { font-size: 9.5px; font-weight: 800; color: #cbd5e1; margin-top: 2px; text-align: center; }
+
+    .reel-swipe-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      font-size: 10.5px; font-weight: 800; color: rgba(255,255,255,0.55); pointer-events: none;
+    }
+
+    /* Locked Pro Reel Slide */
+    .reel-lock-box {
+      text-align: center; background: rgba(15,23,42,0.92);
+      border: 2px solid var(--gold); border-radius: 20px; padding: 22px 16px;
+    }
+
+    /* ================= CARDS, COACH & SYLLABUS ================= */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+    }
+    .card-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-title { margin: 0; font-size: 15px; font-weight: 900; color: #fff; }
+    .tag { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(59,130,246,0.2); color: #93c5fd; }
+    .tag.gold { background: rgba(250,204,21,0.18); color: #fde047; }
+    .tag.green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .tag.red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+    /* Rank Card */
+    .rank-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+      border: 1px solid rgba(250,204,21,0.4); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .rank-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rank-name { font-size: 18px; font-weight: 900; color: var(--gold); }
+    .rank-bar-track { height: 8px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; margin-top: 9px; }
+    .rank-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #facc15, #38bdf8); transition: width 0.3s; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 6px; text-align: center; }
+    .stat-lbl { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 17px; font-weight: 900; color: #fff; margin-top: 3px; }
+    .stat-val.green { color: #34d399; }
+    .stat-val.gold { color: var(--gold); }
+
+    .mission-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); margin-bottom: 8px; cursor: pointer;
+    }
+    .mission-item.rev { border-left: 4px solid var(--amber); }
+    .mission-item.weak { border-left: 4px solid var(--red); }
+    .mission-item.next { border-left: 4px solid var(--cyan); }
+    .m-badge { font-size: 10px; font-weight: 900; text-transform: uppercase; }
+    .m-name { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .m-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .m-go { background: var(--gold); color: #090b16; border: none; border-radius: 8px; padding: 7px 11px; font-size: 11.5px; font-weight: 900; flex-shrink: 0; }
+
+    .prog-row { margin-bottom: 10px; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .prog-track { height: 7px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+
+    /* Syllabus */
+    .search-box {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 14px; font-weight: 700; color: #fff; outline: none; margin-bottom: 10px;
+    }
+    .search-box:focus { border-color: var(--gold); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: #cbd5e1; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.active { background: var(--gold); color: #090b16; border-color: var(--gold); }
+
+    .subj-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; margin-bottom: 10px; overflow: hidden;
+    }
+    .subj-hdr {
+      padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .subj-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .subj-ico {
+      width: 40px; height: 40px; border-radius: 11px; background: rgba(56,189,248,0.14);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .subj-name { font-size: 14px; font-weight: 900; color: #fff; }
+    .subj-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .boss-mini-btn {
+      background: linear-gradient(135deg, #dc2626, #f59e0b); color: #fff;
+      border: none; border-radius: 8px; padding: 6px 9px; font-size: 10.5px; font-weight: 900;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .subj-body { display: none; border-top: 1px solid var(--border); padding: 8px 10px 10px; background: rgba(9,11,22,0.55); }
+    .subj-card.open .subj-body { display: block; }
+
+    .topic-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 11px; border-radius: 11px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 7px; cursor: pointer;
+    }
+    .topic-row:last-child { margin-bottom: 0; }
+    .t-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .t-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #facc15); color: #090b16;
+      font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); color: #f8fafc; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .sound-btn {
+      padding: 10px 6px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .sound-btn.active { background: var(--gold); color: #090b16; border-color: var(--gold); }
+
+    /* Focus Ring */
+    .focus-ring {
+      width: 196px; height: 196px; margin: 14px auto; border-radius: 50%;
+      background: radial-gradient(circle, #0f172a 58%, #312e81 100%);
+      border: 5px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 30px rgba(250,204,21,0.22);
+    }
+    .focus-time { font-size: 40px; font-weight: 900; }
+    .focus-lbl { font-size: 11px; color: var(--gold); font-weight: 800; margin-top: 4px; }
+
+    /* Bottom Navigation (5 Tabs) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(9, 11, 22, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 5px 4px calc(7px + env(safe-area-inset-bottom)); z-index: 48;
+    }
+    .nav-btn {
+      background: none; border: none; padding: 5px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 10px; font-weight: 800; cursor: pointer; border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--gold); background: rgba(250,204,21,0.12); }
+
+    /* ================= REAL BOOK PAGE-FLIP READER ================= */
+    #bookOverlay {
+      display: none; position: fixed; inset: 0; z-index: 100; flex-direction: column;
+    }
+    #bookOverlay.show { display: flex; }
+    #bookOverlay.theme-warm { background: #e6dcc4; --page-bg: #fdf6e3; --page-text: #1f2937; --page-muted: #5b5344; --page-border: #dfd3b5; --box-bg: #f6ecd1; }
+    #bookOverlay.theme-sepia { background: #d6c5a3; --page-bg: #f3e6cb; --page-text: #2b2114; --page-muted: #665239; --page-border: #cbb791; --box-bg: #e9d7b3; }
+    #bookOverlay.theme-dark { background: #020617; --page-bg: #0f172a; --page-text: #e2e8f0; --page-muted: #94a3b8; --page-border: #1e293b; --box-bg: #1e293b; }
+
+    .book-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
+      background: #090b16; color: #fff; flex-shrink: 0;
+    }
+    .bk-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .bk-btn.on { background: var(--gold); color: #090b16; border-color: var(--gold); }
+    .bk-top-title { font-size: 12px; font-weight: 800; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bk-tools { display: flex; gap: 4px; flex-shrink: 0; }
+
+    .book-stage {
+      flex: 1; position: relative; overflow: hidden; perspective: 1600px;
+      padding: 9px 9px 7px; display: flex; justify-content: center;
+    }
+    .book-page {
+      width: 100%; max-width: 660px; height: 100%;
+      background: var(--page-bg); color: var(--page-text);
+      border: 1px solid var(--page-border); border-radius: 4px 14px 14px 4px;
+      box-shadow: inset 16px 0 24px -14px rgba(0,0,0,0.22), 6px 6px 20px rgba(0,0,0,0.16);
+      overflow-y: auto; padding: 16px 16px 46px 22px;
+      font-size: var(--book-font); line-height: 1.64;
+      transform-origin: left center; will-change: transform, opacity;
+    }
+    @keyframes flipNext { 0% { transform: rotateY(0); opacity: 1; } 45% { transform: rotateY(-36deg) scale(0.97); opacity: 0.35; } 55% { transform: rotateY(22deg) scale(0.98); opacity: 0.35; } 100% { transform: rotateY(0); opacity: 1; } }
+    @keyframes flipPrev { 0% { transform: rotateY(0); opacity: 1; } 45% { transform: rotateY(32deg) scale(0.97); opacity: 0.35; } 55% { transform: rotateY(-22deg) scale(0.98); opacity: 0.35; } 100% { transform: rotateY(0); opacity: 1; } }
+    .book-page.anim-next { animation: flipNext 0.35s ease; }
+    .book-page.anim-prev { animation: flipPrev 0.35s ease; }
+
+    .bk-chapter { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; color: #d97706; margin-bottom: 4px; }
+    .bk-h1 { font-size: 1.28em; font-weight: 900; margin: 0 0 11px; padding-bottom: 7px; border-bottom: 2px solid var(--page-border); line-height: 1.3; }
+    .bk-h2 { font-size: 1.04em; font-weight: 900; margin: 13px 0 6px; color: #1d4ed8; }
+    #bookOverlay.theme-dark .bk-h2 { color: #60a5fa; }
+
+    .bk-box { background: var(--box-bg); border-left: 4px solid #d97706; border-radius: 0 10px 10px 0; padding: 10px 12px; margin: 10px 0; }
+    .bk-box.formula { border-left-color: #2563eb; }
+    .bk-box.trick { border-left-color: #059669; }
+    .bk-box.num { border-left-color: #7c3aed; }
+    .bk-box.trap { border-left-color: #dc2626; }
+    .bk-box.dark-meme {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #f8fafc; border-left: 4px solid #ec4899; border-radius: 12px;
+      padding: 12px 13px; margin: 12px 0;
+    }
+    .bk-list { padding-left: 19px; margin: 6px 0 10px; }
+    .bk-list li { margin-bottom: 6px; }
+    .bk-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9em; }
+    .bk-table th, .bk-table td { border: 1px solid var(--page-border); padding: 7px; text-align: left; }
+    .bk-table th { background: var(--box-bg); font-weight: 900; }
+
+    /* Animated SVG Diagrams CSS */
+    .svg-diagram-box {
+      background: #ffffff; border: 1.5px solid var(--page-border);
+      border-radius: 12px; padding: 8px; margin: 11px 0; color: #1e293b;
+    }
+    .svg-diagram-cap { font-size: 11px; font-weight: 900; color: #1e3a8a; text-align: center; margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+    .diag-live-pill { background: #dc2626; color: #fff; font-size: 8.5px; padding: 1px 5px; border-radius: 4px; }
+    .eng-svg { width: 100%; height: auto; display: block; }
+    .diag-hint { font-size: 10.5px; color: #475569; text-align: center; font-weight: 700; margin-top: 4px; }
+    .diag-tip-bar { margin-top: 6px; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; line-height: 1.4; }
+    .otto-slider-box { margin-top: 7px; background: #f1f5f9; padding: 8px 10px; border-radius: 9px; }
+    .otto-range { width: 100%; margin-top: 4px; accent-color: #2563eb; }
+
+    @keyframes svgFlow { to { stroke-dashoffset: -28; } }
+    @keyframes svgSpin { to { transform: rotate(360deg); } }
+    @keyframes svgSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes svgPiston { 0%, 100% { transform: translateY(-20px); } 50% { transform: translateY(18px); } }
+    @keyframes svgPulse { 0%, 100% { transform: scale(1); opacity: 0.28; } 50% { transform: scale(1.4); opacity: 0.08; } }
+    @keyframes svgRock { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(24deg); } }
+    @keyframes svgSpring { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.76); } }
+    @keyframes svgBreathe { 0%, 100% { transform: scaleX(0.92); } 50% { transform: scaleX(1.08); } }
+
+    .svg-flow { animation: svgFlow 1.1s linear infinite; }
+    .svg-spin { animation: svgSpin 2.4s linear infinite; }
+    .svg-spin-slow { animation: svgSpin 5s linear infinite; }
+    .svg-spin-rev { animation: svgSpinRev 3.4s linear infinite; }
+    .svg-piston { animation: svgPiston 1.3s ease-in-out infinite; }
+    .svg-pulse { animation: svgPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-rock { animation: svgRock 2.2s ease-in-out infinite; }
+    .svg-spring { animation: svgSpring 1.6s ease-in-out infinite; }
+    .svg-breathe { animation: svgBreathe 2.2s ease-in-out infinite; }
+
+    /* MCQs & Reactions */
+    .mcq-card { background: var(--box-bg); border: 1px solid var(--page-border); border-radius: 12px; padding: 11px; margin-bottom: 11px; }
+    .mcq-q { font-weight: 800; margin-bottom: 8px; }
+    .mcq-opt {
+      display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px;
+      border-radius: 9px; border: 1.5px solid var(--page-border); background: var(--page-bg);
+      color: var(--page-text); font-size: 0.92em; font-weight: 700; cursor: pointer;
+    }
+    .mcq-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .mcq-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .mcq-exp { display: none; margin-top: 7px; padding: 8px; border-radius: 8px; background: rgba(37,99,235,0.12); font-size: 0.88em; font-weight: 700; }
+    .mcq-exp.show { display: block; }
+
+    .rate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .rate-btn { padding: 10px 5px; border-radius: 10px; border: 2px solid var(--page-border); background: var(--page-bg); color: var(--page-text); font-weight: 900; font-size: 12px; cursor: pointer; }
+    .rate-btn.sel-strong { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .rate-btn.sel-medium { background: #fef3c7; border-color: #d97706; color: #78350f; }
+    .rate-btn.sel-weak { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .book-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: #090b16; color: #fff; flex-shrink: 0;
+    }
+    .pg-nav-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .pg-nav-btn.primary { background: var(--gold); color: #090b16; border-color: var(--gold); }
+    .pg-nav-btn:disabled { opacity: 0.35; }
+    .pg-ind { font-size: 12px; font-weight: 900; color: var(--gold); }
+
+    /* ================= BOSS FIGHT ARENA OVERLAY ================= */
+    #bossOverlay {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: radial-gradient(circle at top, #3b0764, #090b16 65%);
+      flex-direction: column; padding: calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    #bossOverlay.show { display: flex; }
+    .boss-wrap { max-width: 540px; width: 100%; margin: 0 auto; }
+    .hp-bars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .hp-box { background: rgba(15,23,42,0.85); border: 1px solid var(--border); border-radius: 12px; padding: 9px; }
+    .hp-track { height: 10px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .hp-fill-boss { height: 100%; background: linear-gradient(90deg, #dc2626, #f97316); transition: width 0.25s; }
+    .hp-fill-you { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.25s; }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 140;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(5px);
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid rgba(250,204,21,0.45);
+      border-radius: 18px; padding: 16px; color: #fff;
+    }
+    .qr-box { background: #fff; border-radius: 12px; padding: 10px; text-align: center; color: #0f172a; margin: 10px 0; }
+    .qr-box img { width: 160px; height: 160px; display: block; margin: 4px auto; image-rendering: pixelated; }
+    .modal-input, .modal-box textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #334155;
+      background: #1e293b; color: #fff; font-size: 14px; font-weight: 800; outline: none; margin: 8px 0 10px; font-family: inherit;
+    }
+
+    #pdfCanvasWrap { text-align: center; }
+    #pdfCanvas { max-width: 100%; height: auto; border-radius: 6px; }
+    #bookOverlay.theme-dark #pdfCanvas { filter: invert(0.92) hue-rotate(180deg); }
+
+    .toast {
+      position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top));
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(15, 23, 42, 0.96); border: 1.5px solid var(--gold);
+      color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none;
+      transition: all 0.22s; z-index: 200; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="hdr-row">
+      <div class="brand">
+        <div class="brand-ico">⚡</div>
+        <div>
+          <div class="brand-title">MPPGCL Pro Hub</div>
+          <div class="brand-sub" id="hdrRankSub">Rookie • 🔥 1 Day</div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <span class="xp-pill" id="hdrXpPill">🪙 0 • 0 XP</span>
+        <button type="button" class="pro-pill" id="openProBtn">👑 PRO</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TAB 1: INSTAGRAM-STYLE STUDY REELS ================= -->
+  <section class="tab-page active" id="tab-reels">
+    <div class="reels-topbar" id="reelsFilterBar"></div>
+    <div class="reels-feed" id="reelsFeed"></div>
+  </section>
+
+  <!-- ================= TAB 2: SMART COACH & RANK ================= -->
+  <main class="container">
+    <div class="install-banner" id="installBanner">
+      <div><strong>📲 Phone mein Install Karein</strong><br/>100% Offline Study Reels &amp; Book</div>
+      <button type="button" id="installBtn">Install</button>
+    </div>
+
+    <section class="tab-page" id="tab-coach">
+      <div class="card" id="noDataWarning" style="display:none;border-color:#f59e0b;">
+        <b style="color:#fde047;">⚠️ Syllabus Data Files Pending</b>
+        <p style="margin:6px 0 0;font-size:12.5px;color:#cbd5e1;">Complete syllabus &amp; Study Reels dekhne ke liye <b>data-part1.js</b>, <b>data-part2.js</b> aur <b>data-part3.js</b> isi folder mein rakhein.</p>
+      </div>
+
+      <!-- Gaming Rank Banner -->
+      <div class="rank-banner">
+        <div class="rank-top">
+          <div>
+            <div style="font-size:10.5px;font-weight:800;color:#c4b5fd;text-transform:uppercase;">CURRENT ENGINEER RANK</div>
+            <div class="rank-name" id="coachRankName">🎖️ Rookie Engineer</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:15px;font-weight:900;color:#fde047;" id="coachCoinsTxt">🪙 0</div>
+            <div style="font-size:11px;color:#cbd5e1;font-weight:700;" id="coachXpTxt">0 / 200 XP</div>
+          </div>
+        </div>
+        <div class="rank-bar-track"><div class="rank-bar-fill" id="coachRankFill" style="width:5%;"></div></div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-lbl">Readiness</div><div class="stat-val green" id="statReadiness">0%</div></div>
+        <div class="stat-box"><div class="stat-lbl">Topics Done</div><div class="stat-val" id="statDone">0 / 0</div></div>
+        <div class="stat-box"><div class="stat-lbl">Boss Badges</div><div class="stat-val gold" id="statBadges">0 🏆</div></div>
+      </div>
+
+      <!-- Mega Mixed Boss Fight Card -->
+      <div class="card" style="background:linear-gradient(135deg,#450a0a,#1e1b4b);border-color:rgba(239,68,68,0.5);">
+        <div class="card-hdr">
+          <h2 class="card-title">⚔️ MPPGCL Mega Boss Fight</h2>
+          <span class="tag red">HP Battle</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:12.5px;color:#e2e8f0;">10 random high-chance MPPGCL sawalon ka live fight! Sahi jawab = Boss ki HP giregi + Bonus XP &amp; Coins!</p>
+        <button type="button" class="btn-primary" id="startMegaBossBtn">🔥 Start Mega Boss Fight</button>
+      </div>
+
+      <!-- Today's Auto-Analyzed Study Mission -->
+      <div class="card">
+        <div class="card-hdr">
+          <h2 class="card-title">🎯 Aaj ka Smart Study Plan</h2>
+          <span class="tag gold">1-3-7-21 Coach</span>
+        </div>
+        <div id="missionList"></div>
+      </div>
+
+      <!-- Subject-Wise Progress -->
+      <div class="card">
+        <div class="card-hdr">
+          <h3 class="card-title">📊 Subject-Wise Mastery</h3>
+          <span class="tag red" id="weakCountTag">0 Weak</span>
+        </div>
+        <div id="subjectProgressList"></div>
+      </div>
+
+      <!-- Exam Target & Backup -->
+      <div class="card">
+        <div class="card-hdr">
+          <h3 class="card-title">🛡️ Exam Countdown &amp; Backup</h3>
+          <span class="tag green" id="daysLeftTag">Set Date</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <input type="date" id="examDateInput" class="search-box" style="margin:0;flex:1;" />
+          <button type="button" class="btn-secondary" id="saveExamDateBtn" style="width:auto;padding:0 14px;">Save</button>
+        </div>
+        <div class="two-col">
+          <button type="button" class="btn-secondary" id="exportBackupBtn">⬇️ Backup Save</button>
+          <button type="button" class="btn-secondary" id="importBackupBtn">⬆️ Restore</button>
+        </div>
+        <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none;" />
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: COMPLETE SYLLABUS ================= -->
+    <section class="tab-page" id="tab-syllabus">
+      <input type="text" class="search-box" id="syllabusSearch" placeholder="🔍 Topic khojein (Boiler, Rankine, Grashof, MP GK)..." />
+      <div class="chips" id="filterChips">
+        <button type="button" class="chip active" data-flt="all">Sabhi (All)</button>
+        <button type="button" class="chip" data-flt="tech">Technical (75%)</button>
+        <button type="button" class="chip" data-flt="nontech">Non-Tech (25%)</button>
+        <button type="button" class="chip" data-flt="weak">🔴 Weak</button>
+        <button type="button" class="chip" data-flt="bookmark">🔖 Saved</button>
+      </div>
+      <div id="syllabusAccordion"></div>
+    </section>
+
+    <!-- ================= TAB 4: DEEP FOCUS MODE ================= -->
+    <section class="tab-page" id="tab-focus">
+      <div class="card" style="text-align:center;">
+        <div class="card-hdr">
+          <h2 class="card-title">⏱️ Deep Focus Timer</h2>
+          <span class="tag red" id="distractBadge">Distractions: 0</span>
+        </div>
+        <div class="three-col" style="margin-bottom:8px;">
+          <button type="button" class="sound-btn active" data-mins="25">25 Min</button>
+          <button type="button" class="sound-btn" data-mins="50">50 Min</button>
+          <button type="button" class="sound-btn" data-mins="90">90 Min</button>
+        </div>
+        <div class="focus-ring">
+          <div class="focus-time" id="focusClock">25:00</div>
+          <div class="focus-lbl" id="focusStatusLbl">READY TO GRIND</div>
+        </div>
+        <div class="two-col" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="focusStartBtn">▶ Start Focus</button>
+          <button type="button" class="btn-secondary" id="focusResetBtn">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><h3 class="card-title">🎧 Offline Ambient Focus Sounds</h3><span class="tag green">100% Offline</span></div>
+        <div class="two-col">
+          <button type="button" class="sound-btn active" data-snd="off">🔇 Off</button>
+          <button type="button" class="sound-btn" data-snd="rain">🌧️ Baarish</button>
+          <button type="button" class="sound-btn" data-snd="brown">🌊 Brown Noise</button>
+          <button type="button" class="sound-btn" data-snd="library">📚 Library</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: MY PDF BOOKSHELF ================= -->
+    <section class="tab-page" id="tab-books">
+      <div class="card">
+        <div class="card-hdr"><h2 class="card-title">📚 Meri Offline PDF Kitabein</h2><span class="tag gold">Page-Flip</span></div>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">Apni koi bhi extra PDF kitab (Current Affairs ya Notes) yahan add karein — offline save hogi aur page palat kar padh sakenge.</p>
+        <button type="button" class="btn-primary" id="addPdfBtn">➕ Nayi PDF Kitab Jodein (.pdf)</button>
+        <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" style="display:none;" />
+      </div>
+      <div id="myBooksList"></div>
+    </section>
+  </main>
+
+  <!-- 5-Tab Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="reels"><span style="font-size:19px;">🎬</span><span>Reels</span></button>
+    <button type="button" class="nav-btn" data-tab="coach"><span style="font-size:19px;">🎯</span><span>Coach</span></button>
+    <button type="button" class="nav-btn" data-tab="syllabus"><span style="font-size:19px;">📖</span><span>Syllabus</span></button>
+    <button type="button" class="nav-btn" data-tab="focus"><span style="font-size:19px;">⏱️</span><span>Focus</span></button>
+    <button type="button" class="nav-btn" data-tab="books"><span style="font-size:19px;">📚</span><span>Books</span></button>
+  </nav>
+
+  <!-- ================= REAL BOOK PAGE-FLIP READER ================= -->
+  <div id="bookOverlay" class="theme-warm">
+    <div class="book-topbar">
+      <button type="button" class="bk-btn" id="bkCloseBtn">← Band</button>
+      <div class="bk-top-title" id="bkTopTitle">Topic</div>
+      <div class="bk-tools">
+        <button type="button" class="bk-btn" id="bkSpeakBtn" title="Hindi Audio Teacher">🗣️ Suno</button>
+        <button type="button" class="bk-btn" id="bkFontBtn">A+</button>
+        <button type="button" class="bk-btn" id="bkThemeBtn">☀️</button>
+        <button type="button" class="bk-btn" id="bkNoteBtn">📝</button>
+        <button type="button" class="bk-btn" id="bkMarkBtn">🔖</button>
+      </div>
+    </div>
+    <div class="book-stage"><div class="book-page" id="bookPage"></div></div>
+    <div class="book-footer">
+      <button type="button" class="pg-nav-btn" id="pgPrevBtn">‹ Pichla</button>
+      <div class="pg-ind" id="pgIndicator">Panna 1 / 4</div>
+      <button type="button" class="pg-nav-btn primary" id="pgNextBtn">Agla ›</button>
+    </div>
+  </div>
+
+  <!-- ================= SUBJECT BOSS FIGHT OVERLAY ================= -->
+  <div id="bossOverlay">
+    <div class="boss-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:18px;color:var(--gold);" id="bossTitle">⚔️ BOSS FIGHT</h2>
+        <button type="button" class="bk-btn" id="bossExitBtn">✕ Exit</button>
+      </div>
+      <div class="hp-bars-grid">
+        <div class="hp-box">
+          <div style="font-size:11px;font-weight:900;color:#fca5a5;display:flex;justify-content:space-between;"><span>👹 EXAM BOSS</span><span id="bossHpTxt">100%</span></div>
+          <div class="hp-track"><div class="hp-fill-boss" id="bossHpFill" style="width:100%;"></div></div>
+        </div>
+        <div class="hp-box">
+          <div style="font-size:11px;font-weight:900;color:#6ee7b7;display:flex;justify-content:space-between;"><span>🛡️ AAP (YOU)</span><span id="youHpTxt">100%</span></div>
+          <div class="hp-track"><div class="hp-fill-you" id="youHpFill" style="width:100%;"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:8px;">
+        <span id="bossQNum" style="color:var(--cyan);">Q 1 / 10</span>
+        <span id="bossComboTxt" style="color:var(--gold);">🔥 Combo ×0</span>
+        <span id="bossTimerTxt" style="color:#fca5a5;">⏱️ 15s</span>
+      </div>
+      <div class="card" id="bossQuestionBox"></div>
+    </div>
+  </div>
+
+  <!-- ================= PRO / FAMPAY / OWNER UNLOCK MODAL ================= -->
+  <div class="modal-bg" id="proModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;color:var(--gold);font-size:18px;">👑 MPPGCL PRO &amp; OWNER UNLOCK</h3>
+      <p style="margin:0 0 10px;font-size:12.5px;color:#cbd5e1;line-height:1.45;">
+        Unlimited Study Reels (Poora Syllabus), All 47+ Topics, Animated Diagrams, Boss Fight Arena aur Hindi Audio Teacher unlock karein!
+      </p>
+      <div class="qr-box">
+        <div style="font-weight:900;color:#047857;font-size:14.5px;" id="proAmtTxt">Exact Pay: ₹49.01</div>
+        <img src="./fampay-qr.png" alt="FamPay QR" />
+        <div style="font-size:12px;font-weight:900;">FamPay UPI: <span style="color:#1d4ed8;">9202312356@fam</span></div>
+        <div style="font-size:10.5px;color:#475569;">Aapki User ID: <b id="proPidTxt">LA-00000</b></div>
+      </div>
+      <button type="button" class="btn-primary" id="payUpiBtn" style="background:#10b981;color:#022c22;margin-bottom:8px;">📲 FamPay / UPI se Pay Karein</button>
+      <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-top:6px;">🔑 Unlock Code ya Owner Code Dalein:</div>
+      <input type="text" class="modal-input" id="unlockCodeInput" placeholder="PRO-XXXX-XXXX ya Owner Code" style="text-transform:uppercase;" />
+      <div class="two-col">
+        <button type="button" class="btn-secondary" id="proCloseBtn">Band Karein</button>
+        <button type="button" class="btn-primary" id="verifyCodeBtn">🔓 Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Note Modal -->
+  <div class="modal-bg" id="noteModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 4px;font-size:16px;color:var(--gold);">📝 Apna Short Note / Trick</h3>
+      <textarea id="noteTextarea" rows="5" placeholder="Yahan apni yaad karne ki trick likhein..."></textarea>
+      <div class="two-col">
+        <button type="button" class="btn-secondary" id="noteCancelBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="noteSaveBtn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Diagrams + 3 Modular Data Packs -->
+  <script src="./diagrams.js"></script>
+  <script src="./data-part1.js"></script>
+  <script src="./data-part2.js"></script>
+  <script src="./data-part3.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ================================================================
+       OWNER & PRO CRYPTO VERIFICATION (Salted Hash — Zero Plaintext)
+       ================================================================ */
+    const UPI_ID = '9202312356@fam';
+    const OWNER_HASH = '80A1088B24B84443';
+
+    function mix32(str, seed) {
+      let h = seed >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0;
+      h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35) >>> 0;
+      h ^= h >>> 16; return h >>> 0;
+    }
+    function hash64Hex(str) {
+      return mix32(str + '::A92', 0x811C9DC5).toString(16).toUpperCase().padStart(8, '0') +
+             mix32('Z47::' + str, 0x9E3779B9).toString(16).toUpperCase().padStart(8, '0');
+    }
+    function expectedProKey(pid) {
+      const raw = hash64Hex('LA_PRO_UNLOCK_9202312356::' + String(pid).toUpperCase());
+      return 'PRO-' + raw.slice(0, 4) + '-' + raw.slice(4, 8);
+    }
+    function getUniquePayAmt(pid) {
+      return '49.' + String((mix32(pid, 0x1337BEEF) % 99) + 1).padStart(2, '0');
+    }
+
+    /* ================================================================
+       APP STATE, XP, RANKS & 1-3-7-21 SPACED REPETITION
+       ================================================================ */
+    const SUBJECTS = window.MPPGCL_SUBJECTS || [];
+    const STORAGE_KEY = 'mppgcl_pro_hub_state_v1';
+    const REV_INTERVALS = [1, 3, 7, 21];
+
+    const RANKS = [
+      { minXp: 0, name: '🎖️ Rookie Engineer', next: 200 },
+      { minXp: 200, name: '⚙️ Diploma Warrior', next: 500 },
+      { minXp: 500, name: '🔥 Tech Master', next: 1000 },
+      { minXp: 1000, name: '💎 Epic Engineer', next: 1800 },
+      { minXp: 1800, name: '🐉 Mechanical Legend', next: 3000 },
+      { minXp: 3000, name: '👑 MPPGCL TOPPER', next: 99999 }
+    ];
+
+    const WIN_REACTIONS = [
+      '🔥 7 Crore!! JE seat pakki lag rahi hai!',
+      '⚡ Aag laga di bhai! Cutoff clear!',
+      '🎯 Ekdum surgical strike! +15 XP!',
+      '👑 Topper material detected!'
+    ];
+    const FAIL_REACTIONS = [
+      '💀 Arre bhai, Boiler phatwa doge kya? Explanation padho!',
+      '😂 Ye galat tha — par exam se pehle galti hona accha hai!',
+      '⚠️ Exam trap mein phans gaye! Dobara dhyan se dekho!'
+    ];
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function addDaysISO(base, days) {
+      const [y, m, d] = base.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadState() {
+      try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+      return {
+        pid: 'LA-' + (10000 + Math.floor(Math.random() * 89999)),
+        tier: 'free',
+        xp: 0, coins: 50,
+        streak: 1, lastActiveDay: todayISO(),
+        topics: {},
+        likedReels: {},
+        bossBadges: {},
+        studyMinsByDay: {},
+        examDate: '',
+        theme: 'warm',
+        fontSize: 15.5
+      };
+    }
+
+    let S = loadState();
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) {} }
+    (function checkStreak() {
+      const t = todayISO();
+      if (S.lastActiveDay !== t) {
+        S.streak = (S.lastActiveDay === addDaysISO(t, -1)) ? (S.streak || 1) + 1 : 1;
+        S.lastActiveDay = t;
+        saveState();
+      }
+    })();
+
+    function isPro() { return S.tier === 'pro' || S.tier === 'owner'; }
+    function getTopicRec(id) {
+      if (!S.topics[id]) S.topics[id] = { status: '', bookmark: false, note: '', lastPage: 0, revStage: 0, nextRev: '' };
+      return S.topics[id];
+    }
+    function getAllTopicsFlat() {
+      const out = [];
+      SUBJECTS.forEach(s => (s.topics || []).forEach((t, idx) => out.push({ subject: s, topic: t, idxInSubj: idx })));
+      return out;
+    }
+    function isTopicLocked(idxInSubj) {
+      return !isPro() && idxInSubj >= 2;
+    }
+
+    function getRankObj(xp) {
+      let cur = RANKS[0];
+      for (const r of RANKS) if (xp >= r.minXp) cur = r;
+      return cur;
+    }
+
+    function addReward(xpGain, coinGain) {
+      const oldRank = getRankObj(S.xp).name;
+      S.xp += xpGain;
+      S.coins += coinGain;
+      saveState();
+      updateHeader();
+      const newRank = getRankObj(S.xp).name;
+      if (newRank !== oldRank) {
+        playProSfx('levelup');
+        showToast(`🎉 RANK UP! Ab aap ban gaye: ${newRank}!`);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._pt);
+      window._pt = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ================================================================
+       GAMING ARCADE SOUND ENGINE + HINDI AUDIO TEACHER ("SUNO")
+       ================================================================ */
+    let actx = null;
+    function getCtx() {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    }
+
+    window.playProSfx = function (kind) {
+      try {
+        const ctx = getCtx();
+        const t = ctx.currentTime;
+        if (kind === 'flip') {
+          const len = Math.floor(ctx.sampleRate * 0.14);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.25;
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(1600, t);
+          const g = ctx.createGain(); g.gain.value = 0.3;
+          src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+        } else if (kind === 'correct' || kind === 'coin') {
+          [660, 990].forEach((fr, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(fr, t + i * 0.06);
+            g.gain.setValueAtTime(0.16, t + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.18);
+            o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.06); o.stop(t + i * 0.06 + 0.19);
+          });
+        } else if (kind === 'combo' || kind === 'levelup') {
+          [523, 659, 784, 1046].forEach((fr, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(fr, t + i * 0.07);
+            g.gain.setValueAtTime(0.2, t + i * 0.07); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.07 + 0.26);
+            o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.27);
+          });
+        } else if (kind === 'wrong') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(95, t + 0.24);
+          g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.26);
+        } else if (kind === 'tap') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(520, t);
+          g.gain.setValueAtTime(0.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.07);
+        }
+      } catch (e) {}
+    };
+
+    let speakingNow = false;
+    function stopSpeaking() {
+      speakingNow = false;
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      const btn = document.getElementById('bkSpeakBtn');
+      if (btn) btn.classList.remove('on');
+    }
+    function speakHindi(rawText) {
+      if (!('speechSynthesis' in window)) { showToast('Aapke browser mein Audio Teacher available nahi hai'); return; }
+      stopSpeaking();
+      const clean = String(rawText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const utt = new SpeechSynthesisUtterance(clean.slice(0, 1400));
+      const voices = window.speechSynthesis.getVoices() || [];
+      const v = voices.find(x => /hi[-_]?IN/i.test(x.lang)) || voices.find(x => /en[-_]?IN/i.test(x.lang));
+      if (v) utt.voice = v;
+      utt.lang = v ? v.lang : 'hi-IN';
+      utt.rate = 1.0;
+      speakingNow = true;
+      utt.onend = () => stopSpeaking();
+      utt.onerror = () => stopSpeaking();
+      window.speechSynthesis.speak(utt);
+    }
+
+    // Offline Ambient Noise
+    let ambNode = null;
+    function startAmbient(mode) {
+      if (ambNode) { try { ambNode.stop(); ambNode.disconnect(); } catch (e) {} ambNode = null; }
+      if (mode === 'off') return;
+      try {
+        const ctx = getCtx();
+        const len = ctx.sampleRate * 3;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const out = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          if (mode === 'rain') out[i] = w * 0.25;
+          else { out[i] = (last + 0.025 * w) / 1.025; last = out[i]; out[i] *= (mode === 'brown' ? 2.4 : 1.1); }
+        }
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const flt = ctx.createBiquadFilter(); flt.type = mode === 'rain' ? 'bandpass' : 'lowpass';
+        flt.frequency.value = mode === 'rain' ? 1100 : (mode === 'brown' ? 300 : 200);
+        const g = ctx.createGain(); g.gain.value = 0.2;
+        src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start();
+        ambNode = src;
+      } catch (e) {}
+    }
+
+    /* ================================================================
+       HEADER & PRO/OWNER SYSTEM
+       ================================================================ */
+    function updateHeader() {
+      const r = getRankObj(S.xp);
+      document.getElementById('hdrRankSub').textContent = `${r.name} • 🔥 ${S.streak}d`;
+      document.getElementById('hdrXpPill').textContent = `🪙 ${S.coins} • ${S.xp} XP`;
+      const pb = document.getElementById('openProBtn');
+      if (S.tier === 'owner') { pb.textContent = '👑 OWNER'; pb.classList.add('owner'); }
+      else if (S.tier === 'pro') { pb.textContent = '⭐ PRO'; pb.classList.remove('owner'); }
+      else { pb.textContent = '👑 PRO'; pb.classList.remove('owner'); }
+    }
+
+    function openProModal() {
+      document.getElementById('proAmtTxt').textContent = 'Exact Pay: ₹' + getUniquePayAmt(S.pid);
+      document.getElementById('proPidTxt').textContent = S.pid;
+      document.getElementById('unlockCodeInput').value = '';
+      document.getElementById('proModal').classList.add('show');
+    }
+    document.getElementById('openProBtn').addEventListener('click', openProModal);
+    document.getElementById('proCloseBtn').addEventListener('click', () => document.getElementById('proModal').classList.remove('show'));
+    document.getElementById('payUpiBtn').addEventListener('click', () => {
+      const amt = getUniquePayAmt(S.pid);
+      window.location.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=MPPGCLProHub&am=${amt}&cu=INR&tn=${encodeURIComponent(S.pid)}`;
+    });
+    document.getElementById('verifyCodeBtn').addEventListener('click', () => {
+      const code = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+      if (!code) { showToast('Code dalein'); return; }
+      if (hash64Hex('LA_OWNER_MASTER::' + code) === OWNER_HASH) {
+        S.tier = 'owner'; saveState();
+        document.getElementById('proModal').classList.remove('show');
+        playProSfx('levelup'); updateHeader(); renderReels(); renderSyllabus(); renderCoach();
+        showToast('👑 WELCOME OWNER! Sabhi Study Reels, Topics & Boss Fight UNLOCKED!');
+        return;
+      }
+      if (code === expectedProKey(S.pid)) {
+        S.tier = 'pro'; saveState();
+        document.getElementById('proModal').classList.remove('show');
+        playProSfx('levelup'); updateHeader(); renderReels(); renderSyllabus(); renderCoach();
+        showToast('🎉 WELCOME PRO USER! Sab kuch unlock ho gaya!');
+        return;
+      }
+      playProSfx('wrong');
+      showToast('❌ Galat Code! Sahi code dalein.');
+    });
+
+    /* ================================================================
+       INSTAGRAM-STYLE STUDY REELS ENGINE (ALL SYLLABUS TOPICS!)
+       ================================================================ */
+    const REEL_GRADS = [
+      'radial-gradient(circle at 20% 20%, #3b0764, #090b16 70%)',
+      'radial-gradient(circle at 80% 20%, #1e3a8a, #090b16 70%)',
+      'radial-gradient(circle at 20% 80%, #7f1d1d, #090b16 70%)',
+      'radial-gradient(circle at 75% 75%, #064e3b, #090b16 70%)',
+      'radial-gradient(circle at 50% 15%, #78350f, #090b16 72%)',
+      'radial-gradient(circle at 30% 60%, #4c1d95, #090b16 72%)'
+    ];
+
+    let activeReelSubj = 'all';
+
+    function buildReelDeck() {
+      const deck = [];
+      SUBJECTS.forEach(s => {
+        if (activeReelSubj !== 'all' && s.id !== activeReelSubj) return;
+        (s.topics || []).forEach((t, ti) => {
+          // Reel 1: Dark-Humour Meme + Core Exam Concept + Trick
+          deck.push({
+            id: t.id + '_r1',
+            kind: '💀 DARK MEME + CONCEPT',
+            subject: s,
+            topic: t,
+            meme: t.darkMeme || 'Engineering life = 1st law se energy convert nahi ho rahi, 2nd law se entropy badh rahi hai — par MPPGCL nikal kar sab theek hoga!',
+            fact: (t.examFacts && t.examFacts[0]) || t.def,
+            trick: t.trick || ((t.formulas && t.formulas[0]) || ''),
+            mcq: (t.mcqs && t.mcqs[0]) || null,
+            locked: !isPro() && deck.length >= 10
+          });
+          // Reel 2: Extra Rapid PYQ Fact + Quick Poll (if topic has 2+ MCQs/facts)
+          if (t.mcqs && t.mcqs.length > 1) {
+            deck.push({
+              id: t.id + '_r2',
+              kind: '⚡ RAPID PYQ POLL',
+              subject: s,
+              topic: t,
+              meme: (t.reelHook) || (t.examFacts && t.examFacts[1]) || t.def,
+              fact: (t.formulas && t.formulas[0]) || (t.examFacts && t.examFacts[0]) || '',
+              trick: t.traps && t.traps[0] ? ('⚠️ TRAP ALERT: ' + t.traps[0]) : (t.trick || ''),
+              mcq: t.mcqs[1],
+              locked: !isPro() && deck.length >= 10
+            });
+          }
+        });
+      });
+      return deck;
+    }
+
+    function renderReelsFilterBar() {
+      const bar = document.getElementById('reelsFilterBar');
+      let html = `<button type="button" class="reel-pill ${activeReelSubj === 'all' ? 'active' : ''}" data-rs="all">🔥 All Reels</button>`;
+      SUBJECTS.forEach(s => {
+        const shortName = s.name.split('(')[0].split('—')[0].trim().slice(0, 16);
+        html += `<button type="button" class="reel-pill ${activeReelSubj === s.id ? 'active' : ''}" data-rs="${s.id}">${s.icon} ${shortName}</button>`;
+      });
+      bar.innerHTML = html;
+      bar.querySelectorAll('.reel-pill').forEach(b => b.addEventListener('click', () => {
+        activeReelSubj = b.dataset.rs;
+        playProSfx('tap');
+        renderReels();
+      }));
+    }
+
+    function renderReels() {
+      renderReelsFilterBar();
+      const feed = document.getElementById('reelsFeed');
+      const deck = buildReelDeck();
+
+      if (deck.length === 0) {
+        feed.innerHTML = `
+          <div class="reel-slide" style="background:${REEL_GRADS[0]};padding:24px;">
+            <div class="reel-lock-box">
+              <div style="font-size:38px;margin-bottom:8px;">🎬</div>
+              <h3 style="margin:0 0 6px;color:var(--gold);">Study Reels Ready!</h3>
+              <p style="font-size:13px;color:#cbd5e1;margin:0;">Part 2, Part 3 aur Part 4 ki <b>data-part1.js, data-part2.js, data-part3.js</b> files upload hote hi yahan 100+ Instagram-style MPPGCL Study Reels chalne lagengi!</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      let html = '';
+      let lockShown = false;
+
+      deck.forEach((r, idx) => {
+        if (r.locked) {
+          if (lockShown) return;
+          lockShown = true;
+          html += `
+            <div class="reel-slide" style="background:${REEL_GRADS[idx % REEL_GRADS.length]};padding:24px;">
+              <div class="reel-lock-box">
+                <div style="font-size:44px;margin-bottom:6px;">👑</div>
+                <h3 style="margin:0 0 6px;color:var(--gold);font-size:20px;">Baaki ${deck.length - idx}+ Study Reels Locked Hain!</h3>
+                <p style="font-size:13px;color:#cbd5e1;margin:0 0 14px;line-height:1.5;">
+                  Free preview ke 10 reels poore hue. Poora MPPGCL Syllabus Reels, Dark Memes, Boss Fight aur Audio Teacher unlock karne ke liye Pro ya Owner Code dalein!
+                </p>
+                <button type="button" class="btn-primary" data-open-pro>👑 Unlock All Reels (₹49 / Owner Code)</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const liked = !!S.likedReels[r.id];
+        const rec = S.topics[r.topic.id] || {};
+        const bg = REEL_GRADS[idx % REEL_GRADS.length];
+
+        html += `
+          <div class="reel-slide" style="background:${bg};" data-rid="${r.id}">
+            <div class="reel-inner">
+              <div class="reel-tag-row">
+                <span class="reel-subj-tag">${r.subject.icon} ${r.subject.name.split('(')[0].trim()}</span>
+                <span class="reel-type-tag">${r.kind}</span>
+              </div>
+              <h2 class="reel-title">${r.topic.title.split('(')[0].trim()}</h2>
+
+              <div class="reel-meme-card">
+                <div class="reel-meme-lbl">💀 DARK REALITY / MEME SHOT</div>
+                <div class="reel-meme-txt">${r.meme}</div>
+              </div>
+
+              ${r.fact ? `<div class="reel-fact-card">🎯 <b>MPPGCL Sure-Shot:</b> ${r.fact}</div>` : ''}
+              ${r.trick ? `<div class="reel-trick-pill">🧠 ${r.trick}</div>` : ''}
+
+              ${r.mcq ? `
+                <div class="reel-poll" data-poll-ans="${r.mcq.ans}">
+                  <div class="reel-poll-q">⚡ 1-Tap Check: ${r.mcq.q}</div>
+                  ${r.mcq.opts.map((op, oi) => `<button type="button" class="reel-poll-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}) ${op}</button>`).join('')}
+                </div>` : ''}
+            </div>
+
+            <!-- Instagram Right Action Stack -->
+            <div class="reel-actions">
+              <div>
+                <button type="button" class="ra-btn ${liked ? 'liked' : ''}" data-like="${r.id}">${liked ? '❤️' : '🤍'}</button>
+                <div class="ra-lbl">+5 XP</div>
+              </div>
+              <div>
+                <button type="button" class="ra-btn" data-speak-reel="${idx}">🔊</button>
+                <div class="ra-lbl">Suno</div>
+              </div>
+              <div>
+                <button type="button" class="ra-btn ${rec.bookmark ? 'saved' : ''}" data-save-topic="${r.topic.id}">🔖</button>
+                <div class="ra-lbl">Save</div>
+              </div>
+              <div>
+                <button type="button" class="ra-btn" data-open-book="${r.topic.id}">📖</button>
+                <div class="ra-lbl">Book</div>
+              </div>
+            </div>
+
+            <div class="reel-swipe-hint">▲ Swipe Up • Reel ${idx + 1} / ${deck.length}</div>
+          </div>`;
+      });
+
+      feed.innerHTML = html;
+
+      feed.querySelectorAll('[data-open-pro]').forEach(b => b.addEventListener('click', openProModal));
+
+      feed.querySelectorAll('[data-like]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.like;
+          if (!S.likedReels[id]) {
+            S.likedReels[id] = true;
+            btn.classList.add('liked'); btn.textContent = '❤️';
+            playProSfx('coin');
+            addReward(5, 2);
+            showToast('❤️ +5 XP! Badhiya pace hai bhai!');
+          }
+        });
+      });
+
+      feed.querySelectorAll('[data-speak-reel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = deck[Number(btn.dataset.speakReel)];
+          if (!item) return;
+          speakHindi(`${item.topic.title}. ${item.meme}. ${item.fact}. ${item.trick}`);
+          showToast('🗣️ Audio Teacher bol raha hai...');
+        });
+      });
+
+      feed.querySelectorAll('[data-save-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getTopicRec(btn.dataset.saveTopic);
+          rec.bookmark = !rec.bookmark; saveState();
+          btn.classList.toggle('saved', rec.bookmark);
+          playProSfx('tap');
+          showToast(rec.bookmark ? '🔖 Saved in Bookmarks!' : 'Bookmark hata diya');
+        });
+      });
+
+      feed.querySelectorAll('[data-open-book]').forEach(btn => {
+        btn.addEventListener('click', () => openTopicBook(btn.dataset.openBook));
+      });
+
+      feed.querySelectorAll('.reel-poll').forEach(poll => {
+        const ans = Number(poll.dataset.pollAns);
+        poll.querySelectorAll('.reel-poll-opt').forEach(optBtn => {
+          optBtn.addEventListener('click', () => {
+            if (poll.dataset.done) return;
+            poll.dataset.done = '1';
+            const chosen = Number(optBtn.dataset.oi);
+            if (chosen === ans) {
+              optBtn.classList.add('ok');
+              playProSfx('correct');
+              addReward(15, 5);
+              showToast(WIN_REACTIONS[Math.floor(Math.random() * WIN_REACTIONS.length)]);
+            } else {
+              optBtn.classList.add('no');
+              const right = poll.querySelector(`.reel-poll-opt[data-oi="${ans}"]`);
+              if (right) right.classList.add('ok');
+              playProSfx('wrong');
+              showToast(FAIL_REACTIONS[Math.floor(Math.random() * FAIL_REACTIONS.length)]);
+            }
+          });
+        });
+      });
+    }
+
+    /* ================================================================
+       NAVIGATION + COACH + SYLLABUS
+       ================================================================ */
+    function switchTab(tab) {
+      stopSpeaking();
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'coach') renderCoach();
+      if (tab === 'syllabus') renderSyllabus();
+      if (tab === 'books') renderBooksList();
+      if (tab === 'reels') renderReels();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function renderCoach() {
+      updateHeader();
+      document.getElementById('noDataWarning').style.display = SUBJECTS.length === 0 ? 'block' : 'none';
+
+      const r = getRankObj(S.xp);
+      document.getElementById('coachRankName').textContent = r.name;
+      document.getElementById('coachCoinsTxt').textContent = `🪙 ${S.coins}`;
+      document.getElementById('coachXpTxt').textContent = `${S.xp} / ${r.next} XP`;
+      const rPct = Math.min(100, Math.max(4, Math.round(((S.xp - r.minXp) / Math.max(1, r.next - r.minXp)) * 100)));
+      document.getElementById('coachRankFill').style.width = rPct + '%';
+
+      const all = getAllTopicsFlat();
+      const total = all.length;
+      let done = 0, scoreSum = 0, weakCnt = 0;
+      const today = todayISO();
+      const dueRevs = [], weakList = [], unreadList = [];
+
+      all.forEach(({ subject, topic }) => {
+        const rec = S.topics[topic.id];
+        if (rec && rec.status) {
+          done++;
+          if (rec.status === 'strong') scoreSum += 1;
+          else if (rec.status === 'medium') scoreSum += 0.65;
+          else { scoreSum += 0.3; weakCnt++; weakList.push({ subject, topic }); }
+          if (rec.nextRev && rec.nextRev <= today) dueRevs.push({ subject, topic });
+        } else {
+          unreadList.push({ subject, topic });
+        }
+      });
+
+      document.getElementById('statReadiness').textContent = (total ? Math.round((scoreSum / total) * 100) : 0) + '%';
+      document.getElementById('statDone').textContent = `${done} / ${total}`;
+      document.getElementById('statBadges').textContent = `${Object.keys(S.bossBadges || {}).length} 🏆`;
+      document.getElementById('weakCountTag').textContent = `${weakCnt} Weak`;
+
+      const missions = [];
+      dueRevs.slice(0, 2).forEach(x => missions.push({ kind: 'rev', badge: '🔁 REVISION DUE (1-3-7-21)', ...x }));
+      weakList.slice(0, 2).forEach(x => { if (!missions.some(m => m.topic.id === x.topic.id)) missions.push({ kind: 'weak', badge: '🔴 WEAK TOPIC SUDHAREIN', ...x }); });
+      unreadList.slice(0, Math.max(2, 5 - missions.length)).forEach(x => missions.push({ kind: 'next', badge: `📘 NEXT HIGH-WEIGHTAGE`, ...x }));
+
+      const mEl = document.getElementById('missionList');
+      mEl.innerHTML = missions.length ? missions.slice(0, 5).map(m => `
+        <div class="mission-item ${m.kind}" data-mtid="${m.topic.id}">
+          <div style="min-width:0;">
+            <div class="m-badge" style="color:${m.kind === 'rev' ? '#fbbf24' : (m.kind === 'weak' ? '#f87171' : '#38bdf8')}">${m.badge}</div>
+            <div class="m-name">${m.topic.title}</div>
+            <div class="m-sub">${m.subject.icon} ${m.subject.name}</div>
+          </div>
+          <button type="button" class="m-go">Padho →</button>
+        </div>
+      `).join('') : '<div style="text-align:center;color:var(--muted);padding:12px;font-size:13px;">Data files load hote hi aapka Smart Plan dikhega.</div>';
+      mEl.querySelectorAll('[data-mtid]').forEach(el => el.addEventListener('click', () => openTopicBook(el.dataset.mtid)));
+
+      document.getElementById('subjectProgressList').innerHTML = SUBJECTS.map(s => {
+        const ts = s.topics || [];
+        const d = ts.filter(t => S.topics[t.id] && S.topics[t.id].status).length;
+        const p = ts.length ? Math.round((d / ts.length) * 100) : 0;
+        const hasBadge = S.bossBadges && S.bossBadges[s.id];
+        return `
+          <div class="prog-row">
+            <div class="prog-top">
+              <span>${s.icon} ${s.name.split('(')[0].trim()} ${hasBadge ? '🏆' : ''}</span>
+              <span style="color:var(--cyan);">${d}/${ts.length} (${p}%)</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div>
+          </div>`;
+      }).join('');
+
+      if (S.examDate) {
+        document.getElementById('examDateInput').value = S.examDate;
+        const diff = Math.ceil((new Date(S.examDate) - new Date(today)) / 86400000);
+        document.getElementById('daysLeftTag').textContent = diff >= 0 ? `${diff} Din Baaki` : 'Exam Done';
+      }
+    }
+
+    document.getElementById('saveExamDateBtn').addEventListener('click', () => {
+      S.examDate = document.getElementById('examDateInput').value;
+      saveState(); renderCoach(); showToast('Target Exam Date save ho gayi 🎯');
+    });
+
+    let activeFlt = 'all';
+    const openSubjs = new Set();
+    document.querySelectorAll('#filterChips .chip').forEach(ch => ch.addEventListener('click', () => {
+      activeFlt = ch.dataset.flt;
+      document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.toggle('active', c === ch));
+      renderSyllabus();
+    }));
+    document.getElementById('syllabusSearch').addEventListener('input', renderSyllabus);
+
+    function renderSyllabus() {
+      const q = document.getElementById('syllabusSearch').value.trim().toLowerCase();
+      const wrap = document.getElementById('syllabusAccordion');
+      let html = '';
+
+      SUBJECTS.forEach((s, idx) => {
+        if (activeFlt === 'tech' && s.category !== 'tech') return;
+        if (activeFlt === 'nontech' && s.category !== 'nontech') return;
+
+        const fTopics = (s.topics || []).map((t, ti) => ({ t, ti })).filter(({ t }) => {
+          const rec = S.topics[t.id] || {};
+          if (activeFlt === 'weak' && rec.status !== 'weak') return false;
+          if (activeFlt === 'bookmark' && !rec.bookmark) return false;
+          if (q) return `${s.name} ${t.title} ${t.subtitle || ''} ${t.def || ''}`.toLowerCase().includes(q);
+          return true;
+        });
+        if (!fTopics.length) return;
+
+        const isOpen = q.length > 0 || activeFlt === 'weak' || activeFlt === 'bookmark' || openSubjs.has(s.id) || (idx === 0 && openSubjs.size === 0);
+        const sDone = (s.topics || []).filter(t => S.topics[t.id] && S.topics[t.id].status).length;
+        const badge = (S.bossBadges && S.bossBadges[s.id]) ? ' 🏆' : '';
+
+        html += `
+          <div class="subj-card ${isOpen ? 'open' : ''}" data-sid="${s.id}">
+            <div class="subj-hdr">
+              <div class="subj-left">
+                <div class="subj-ico">${s.icon}</div>
+                <div style="min-width:0;">
+                  <div class="subj-name">${s.name}${badge}</div>
+                  <div class="subj-meta">${s.weight || ''} • ${sDone}/${(s.topics || []).length} Done</div>
+                </div>
+              </div>
+              <button type="button" class="boss-mini-btn" data-boss-sid="${s.id}">⚔️ Boss</button>
+            </div>
+            <div class="subj-body">
+              ${fTopics.map(({ t, ti }) => {
+                const rec = S.topics[t.id] || {};
+                const locked = isTopicLocked(ti);
+                const stIco = locked ? '🔒' : (rec.status === 'strong' ? '🟢' : (rec.status === 'medium' ? '🟡' : (rec.status === 'weak' ? '🔴' : '⬜')));
+                return `
+                  <div class="topic-row" data-tid="${t.id}" data-locked="${locked ? '1' : '0'}">
+                    <div style="min-width:0;">
+                      <div class="t-title">${ti + 1}. ${t.title}</div>
+                      <div class="t-sub">${t.subtitle || '4 Pages • Animated Diagram + Dark Meme + MCQs'}</div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-shrink:0;">
+                      ${rec.bookmark ? '<span>🔖</span>' : ''}
+                      ${rec.note ? '<span>📝</span>' : ''}
+                      <span>${stIco}</span>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      });
+
+      wrap.innerHTML = html || '<div class="card" style="text-align:center;color:var(--muted);">Koi topic nahi mila.</div>';
+
+      wrap.querySelectorAll('.subj-hdr').forEach(h => {
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('[data-boss-sid]')) return;
+          const card = h.closest('.subj-card');
+          const sid = card.dataset.sid;
+          if (card.classList.contains('open')) { card.classList.remove('open'); openSubjs.delete(sid); }
+          else { card.classList.add('open'); openSubjs.add(sid); }
+        });
+      });
+
+      wrap.querySelectorAll('[data-boss-sid]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startBossFight(btn.dataset.bossSid);
+        });
+      });
+
+      wrap.querySelectorAll('.topic-row').forEach(row => {
+        row.addEventListener('click', () => {
+          if (row.dataset.locked === '1') {
+            playProSfx('wrong');
+            showToast('👑 Yeh Pro Topic hai — ₹49 ya Owner Code se Unlock karein!');
+            openProModal();
+            return;
+          }
+          openTopicBook(row.dataset.tid);
+        });
+      });
+    }
+
+    /* ================================================================
+       REAL-BOOK 4-PAGE PAGE-FLIP READER + HINDI AUDIO + ANIMATED DIAGRAMS
+       ================================================================ */
+    let readerMode = 'topic', curTopic = null, curSubj = null, curPage = 0, totalPages = 4, readStart = 0;
+    let curPdfDoc = null, curPdfId = null, mcqCombo = 0;
+
+    const bookOverlay = document.getElementById('bookOverlay');
+    const bookPageEl = document.getElementById('bookPage');
+
+    function applyBookPrefs() {
+      bookOverlay.classList.remove('theme-warm', 'theme-sepia', 'theme-dark');
+      bookOverlay.classList.add('theme-' + (S.theme || 'warm'));
+      document.documentElement.style.setProperty('--book-font', (S.fontSize || 15.5) + 'px');
+      document.getElementById('bkThemeBtn').textContent = S.theme === 'dark' ? '🌙' : (S.theme === 'sepia' ? '📜' : '☀️');
+    }
+    applyBookPrefs();
+
+    function openTopicBook(tid) {
+      const found = getAllTopicsFlat().find(x => x.topic.id === tid);
+      if (!found) return;
+      if (isTopicLocked(found.idxInSubj)) { openProModal(); return; }
+
+      readerMode = 'topic';
+      curTopic = found.topic; curSubj = found.subject;
+      totalPages = 4;
+      const rec = getTopicRec(tid);
+      curPage = Math.min(3, Math.max(0, rec.lastPage || 0));
+      readStart = Date.now();
+      mcqCombo = 0;
+
+      document.getElementById('bkTopTitle').textContent = curTopic.title;
+      document.getElementById('bkSpeakBtn').style.display = 'inline-block';
+      document.getElementById('bkNoteBtn').style.display = 'inline-block';
+      document.getElementById('bkMarkBtn').style.display = 'inline-block';
+      document.getElementById('bkMarkBtn').classList.toggle('on', !!rec.bookmark);
+      bookOverlay.classList.add('show');
+      renderBookPage(null);
+    }
+
+    function closeBook() {
+      stopSpeaking();
+      if (readStart > 0) {
+        const mins = (Date.now() - readStart) / 60000;
+        if (mins >= 0.3) { S.studyMinsByDay[todayISO()] = (S.studyMinsByDay[todayISO()] || 0) + mins; saveState(); }
+        readStart = 0;
+      }
+      bookOverlay.classList.remove('show');
+      curPdfDoc = null;
+      renderCoach(); renderSyllabus();
+    }
+
+    function renderBookPage(dir) {
+      stopSpeaking();
+      if (dir) {
+        bookPageEl.classList.remove('anim-next', 'anim-prev');
+        void bookPageEl.offsetWidth;
+        bookPageEl.classList.add(dir === 'next' ? 'anim-next' : 'anim-prev');
+        playProSfx('flip');
+      }
+      bookPageEl.scrollTop = 0;
+
+      if (readerMode === 'pdf') { renderPdfPage(); return; }
+
+      const t = curTopic, s = curSubj, rec = getTopicRec(t.id);
+      rec.lastPage = curPage; saveState();
+
+      document.getElementById('pgIndicator').textContent = `Panna ${curPage + 1} / 4`;
+      document.getElementById('pgPrevBtn').disabled = (curPage <= 0);
+      document.getElementById('pgNextBtn').disabled = (curPage >= 3);
+
+      let html = `<div class="bk-chapter">${s.icon} ${s.name} • Panna ${curPage + 1} of 4</div>`;
+
+      if (curPage === 0) {
+        html += `<h1 class="bk-h1">${t.title}</h1>`;
+        html += `<div class="bk-box"><b>📌 परिभाषा (Definition &amp; Concept):</b><br/>${t.def}</div>`;
+        if (t.diagram && window.renderTopicDiagram) html += window.renderTopicDiagram(t.diagram);
+        if (t.darkMeme) {
+          html += `<div class="bk-box dark-meme"><div style="font-size:10px;font-weight:900;color:#f472b6;letter-spacing:0.6px;margin-bottom:4px;">💀 DARK HUMOUR MEMORY SHOT</div><div style="font-weight:800;line-height:1.5;">${t.darkMeme}</div></div>`;
+        }
+        if (t.points && t.points.length) html += `<div class="bk-h2">🔹 मुख्य बिंदु (Word-to-Word Points)</div><ul class="bk-list">${t.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        if (t.examples && t.examples.length) html += `<div class="bk-h2">💡 असली उदाहरण (Real Examples)</div><ul class="bk-list">${t.examples.map(e => `<li>${e}</li>`).join('')}</ul>`;
+        if (rec.note) html += `<div class="bk-box trick"><b>📝 आपका पर्सनल नोट:</b><br/>${rec.note.replace(/\n/g, '<br/>')}</div>`;
+      } else if (curPage === 1) {
+        html += `<h1 class="bk-h1">⚡ फ़ॉर्मूले, देसी ट्रिक और वन-लाइनर्स</h1>`;
+        if (t.formulas && t.formulas.length) {
+          html += `<div class="bk-box formula"><b>🧮 मुख्य सूत्र (Formulas):</b><ul class="bk-list" style="margin-bottom:0;">${t.formulas.map(f => `<li><b>${f}</b></li>`).join('')}</ul></div>`;
+        }
+        if (t.trick) html += `<div class="bk-box trick"><b>🧠 याद रखने की देसी ट्रिक:</b><br/>${t.trick}</div>`;
+        if (t.examFacts && t.examFacts.length) html += `<div class="bk-h2">🎯 MPPGCL / SSC JE के सीधे प्रश्न</div><ul class="bk-list">${t.examFacts.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      } else if (curPage === 2) {
+        if (t.numericals && t.numericals.length) {
+          html += `<h1 class="bk-h1">🧮 Exam-Only सॉल्व्ड न्यूमेरिकल्स</h1>`;
+          t.numericals.forEach((n, idx) => {
+            html += `<div class="bk-box num"><b>Q${idx + 1}. ${n.q}</b><div style="margin-top:6px;font-size:0.93em;"><b>दिया है:</b> ${n.given}<br/><b>सूत्र:</b> ${n.formula}<br/><b>हल:</b> ${n.sol}<br/><b style="color:#059669;">उत्तर: ${n.ans}</b></div></div>`;
+          });
+        } else {
+          html += `<h1 class="bk-h1">⚠️ Exam Trap Alerts &amp; Master Table</h1>`;
+          html += `<p style="font-size:0.88em;color:var(--page-muted);margin-top:0;">(MPPGCL में इस टॉपिक से न्यूमेरिकल नहीं, सीधे थ्योरी और ट्रैप सवाल पूछे जाते हैं।)</p>`;
+        }
+        if (t.traps && t.traps.length) {
+          html += `<div class="bk-box trap"><b>🚨 90% छात्र यहाँ गलती करते हैं (Exam Traps):</b><ul class="bk-list" style="margin-bottom:0;">${t.traps.map(tr => `<li>${tr}</li>`).join('')}</ul></div>`;
+        }
+        if (t.table && t.table.headers && t.table.rows) {
+          html += `<table class="bk-table"><thead><tr>${t.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        }
+      } else {
+        html += `<h1 class="bk-h1">✅ प्रैक्टिस टेस्ट (+15 XP per Correct!)</h1>`;
+        (t.mcqs || []).forEach((m, mi) => {
+          html += `
+            <div class="mcq-card" data-mcq="${mi}">
+              <div class="mcq-q">Q${mi + 1}. ${m.q}</div>
+              ${m.opts.map((opt, oi) => `<button type="button" class="mcq-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}) ${opt}</button>`).join('')}
+              <div class="mcq-exp">💡 <b>व्याख्या:</b> ${m.exp}</div>
+            </div>`;
+        });
+        html += `
+          <div class="bk-box" style="text-align:center;margin-top:14px;">
+            <b>📊 टॉपिक रेटिंग सेट करें (1–3–7–21 ऑटो रिवीज़न + 25 XP):</b>
+            <div class="rate-grid">
+              <button type="button" class="rate-btn ${rec.status === 'strong' ? 'sel-strong' : ''}" data-rate="strong">🟢 Strong</button>
+              <button type="button" class="rate-btn ${rec.status === 'medium' ? 'sel-medium' : ''}" data-rate="medium">🟡 Medium</button>
+              <button type="button" class="rate-btn ${rec.status === 'weak' ? 'sel-weak' : ''}" data-rate="weak">🔴 Weak</button>
+            </div>
+          </div>`;
+      }
+
+      bookPageEl.innerHTML = html;
+      if (window.bindDiagramInteractions) window.bindDiagramInteractions(bookPageEl);
+
+      // MCQ Clicks with Gaming SFX & Desi Reactions
+      bookPageEl.querySelectorAll('.mcq-card').forEach(card => {
+        const m = t.mcqs[Number(card.dataset.mcq)];
+        card.querySelectorAll('.mcq-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered) return;
+            card.dataset.answered = '1';
+            const chosen = Number(btn.dataset.oi);
+            if (chosen === m.ans) {
+              btn.classList.add('correct');
+              mcqCombo++;
+              playProSfx(mcqCombo >= 3 ? 'combo' : 'correct');
+              addReward(mcqCombo >= 3 ? 25 : 15, 5);
+              showToast(mcqCombo >= 3 ? `🔥 ${mcqCombo}× COMBO! +25 XP!` : WIN_REACTIONS[Math.floor(Math.random() * WIN_REACTIONS.length)]);
+            } else {
+              btn.classList.add('wrong');
+              mcqCombo = 0;
+              const rb = card.querySelector(`.mcq-opt[data-oi="${m.ans}"]`);
+              if (rb) rb.classList.add('correct');
+              playProSfx('wrong');
+              showToast(FAIL_REACTIONS[Math.floor(Math.random() * FAIL_REACTIONS.length)]);
+            }
+            card.querySelector('.mcq-exp').classList.add('show');
+          });
+        });
+      });
+
+      // Mastery Rating
+      bookPageEl.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = btn.dataset.rate;
+          const firstTime = !rec.status;
+          rec.status = r;
+          const nextDays = r === 'weak' ? 1 : (r === 'medium' ? 3 : REV_INTERVALS[Math.min(3, (rec.revStage || 0) + 1)]);
+          rec.revStage = r === 'strong' ? Math.min(3, (rec.revStage || 0) + 1) : 0;
+          rec.nextRev = addDaysISO(todayISO(), nextDays);
+          saveState();
+          playProSfx('coin');
+          if (firstTime) addReward(25, 10);
+          renderBookPage(null);
+          showToast(`✅ ${r.toUpperCase()}! अगला रिवीज़न ${nextDays} दिन बाद`);
+        });
+      });
+    }
+
+    document.getElementById('bkCloseBtn').addEventListener('click', closeBook);
+    document.getElementById('pgPrevBtn').addEventListener('click', () => {
+      if (readerMode === 'topic' && curPage > 0) { curPage--; renderBookPage('prev'); }
+      else if (readerMode === 'pdf' && curPage > 1) { curPage--; renderBookPage('prev'); }
+    });
+    document.getElementById('pgNextBtn').addEventListener('click', () => {
+      if (readerMode === 'topic' && curPage < 3) { curPage++; renderBookPage('next'); }
+      else if (readerMode === 'pdf' && curPage < totalPages) { curPage++; renderBookPage('next'); }
+    });
+
+    // Swipe Left/Right to flip pages
+    let swX = 0, swY = 0;
+    bookPageEl.addEventListener('touchstart', e => { if (e.touches.length === 1) { swX = e.touches[0].clientX; swY = e.touches[0].clientY; } }, { passive: true });
+    bookPageEl.addEventListener('touchend', e => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) document.getElementById('pgNextBtn').click();
+        else document.getElementById('pgPrevBtn').click();
+      }
+    }, { passive: true });
+
+    document.getElementById('bkSpeakBtn').addEventListener('click', () => {
+      if (!isPro()) { showToast('🗣️ Hindi Audio Teacher Pro/Owner feature hai!'); openProModal(); return; }
+      if (speakingNow) { stopSpeaking(); return; }
+      document.getElementById('bkSpeakBtn').classList.add('on');
+      speakHindi(bookPageEl.innerText);
+    });
+    document.getElementById('bkThemeBtn').addEventListener('click', () => {
+      const ord = ['warm', 'sepia', 'dark']; S.theme = ord[(ord.indexOf(S.theme || 'warm') + 1) % 3]; saveState(); applyBookPrefs();
+    });
+    document.getElementById('bkFontBtn').addEventListener('click', () => {
+      const sz = [14, 15.5, 17, 19]; S.fontSize = sz[(sz.indexOf(S.fontSize || 15.5) + 1) % 4]; saveState(); applyBookPrefs();
+    });
+    document.getElementById('bkMarkBtn').addEventListener('click', () => {
+      if (!curTopic) return;
+      const rec = getTopicRec(curTopic.id); rec.bookmark = !rec.bookmark; saveState();
+      document.getElementById('bkMarkBtn').classList.toggle('on', rec.bookmark);
+      playProSfx('tap');
+    });
+
+    const noteModal = document.getElementById('noteModal');
+    document.getElementById('bkNoteBtn').addEventListener('click', () => {
+      if (!curTopic) return;
+      document.getElementById('noteTextarea').value = getTopicRec(curTopic.id).note || '';
+      noteModal.classList.add('show');
+    });
+    document.getElementById('noteCancelBtn').addEventListener('click', () => noteModal.classList.remove('show'));
+    document.getElementById('noteSaveBtn').addEventListener('click', () => {
+      if (!curTopic) return;
+      getTopicRec(curTopic.id).note = document.getElementById('noteTextarea').value.trim();
+      saveState(); noteModal.classList.remove('show'); renderBookPage(null); showToast('📝 Note save ho gaya!');
+    });
+
+    /* ================================================================
+       SUBJECT & MEGA BOSS FIGHT ARENA
+       ================================================================ */
+    let boss = null;
+    function stopBossTimer() { if (boss && boss.timer) { clearInterval(boss.timer); boss.timer = null; } }
+
+    function startBossFight(subjectId) {
+      if (!isPro()) { showToast('⚔️ Boss Fight Arena Pro/Owner feature hai!'); openProModal(); return; }
+      const pool = [];
+      SUBJECTS.forEach(s => {
+        if (subjectId !== 'mega' && s.id !== subjectId) return;
+        (s.topics || []).forEach(t => (t.mcqs || []).forEach(m => pool.push({ ...m, topicTitle: t.title })));
+      });
+      if (pool.length === 0) { showToast('Boss Fight ke liye data files load hone chahiye!'); return; }
+
+      // Shuffle & pick up to 10
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const qs = pool.slice(0, Math.min(10, pool.length));
+      const subjObj = SUBJECTS.find(s => s.id === subjectId);
+
+      boss = {
+        sid: subjectId,
+        name: subjectId === 'mega' ? 'MPPGCL MEGA BOSS' : (subjObj.name.split('(')[0].trim() + ' BOSS'),
+        qs, idx: 0, bossHp: 100, youHp: 100, combo: 0, correct: 0, timeLeft: 15, timer: null
+      };
+
+      document.getElementById('bossTitle').textContent = '⚔️ ' + boss.name;
+      document.getElementById('bossOverlay').classList.add('show');
+      renderBossQuestion();
+    }
+
+    function renderBossQuestion() {
+      stopBossTimer();
+      document.getElementById('bossHpTxt').textContent = Math.max(0, Math.round(boss.bossHp)) + '%';
+      document.getElementById('bossHpFill').style.width = Math.max(0, boss.bossHp) + '%';
+      document.getElementById('youHpTxt').textContent = Math.max(0, Math.round(boss.youHp)) + '%';
+      document.getElementById('youHpFill').style.width = Math.max(0, boss.youHp) + '%';
+      document.getElementById('bossComboTxt').textContent = `🔥 Combo ×${boss.combo}`;
+
+      const box = document.getElementById('bossQuestionBox');
+      if (boss.bossHp <= 0 || boss.youHp <= 0 || boss.idx >= boss.qs.length) {
+        const won = boss.bossHp <= 0 || (boss.youHp > 0 && boss.correct >= Math.ceil(boss.qs.length * 0.6));
+        if (won) {
+          S.bossBadges[boss.sid] = true;
+          addReward(100, 50);
+          playProSfx('levelup');
+        } else {
+          playProSfx('wrong');
+        }
+        box.innerHTML = `
+          <div style="text-align:center;padding:12px 4px;">
+            <div style="font-size:48px;">${won ? '🏆🔥' : '💀'}</div>
+            <h3 style="margin:6px 0;color:${won ? '#facc15' : '#f87171'};">${won ? 'BOSS DEFEATED! GOLD BADGE UNLOCKED!' : 'BOSS JEET GAYA! DOBARA LADHO!'}</h3>
+            <p style="font-size:13px;color:#cbd5e1;">Score: ${boss.correct} / ${boss.qs.length} Sahi ${won ? '• +100 XP & +50 Coins!' : ''}</p>
+            <button type="button" class="btn-primary" id="bossDoneBtn">Wapas Chalo</button>
+          </div>`;
+        document.getElementById('bossDoneBtn').addEventListener('click', () => {
+          document.getElementById('bossOverlay').classList.remove('show');
+          renderCoach(); renderSyllabus();
+        });
+        return;
+      }
+
+      const q = boss.qs[boss.idx];
+      boss.timeLeft = 15;
+      document.getElementById('bossQNum').textContent = `Q ${boss.idx + 1} / ${boss.qs.length}`;
+      document.getElementById('bossTimerTxt').textContent = `⏱️ ${boss.timeLeft}s`;
+
+      box.innerHTML = `
+        <div style="font-size:11px;color:var(--cyan);font-weight:800;margin-bottom:5px;">📘 ${q.topicTitle.split('(')[0]}</div>
+        <div style="font-size:15px;font-weight:900;margin-bottom:12px;line-height:1.4;">${q.q}</div>
+        ${q.opts.map((o, oi) => `<button type="button" class="btn-secondary" style="text-align:left;margin-bottom:8px;" data-boi="${oi}">${String.fromCharCode(65 + oi)}) ${o}</button>`).join('')}
+        <div id="bossExp" style="display:none;margin-top:8px;padding:9px;border-radius:10px;background:rgba(56,189,248,0.14);font-size:12.5px;font-weight:700;"></div>
+      `;
+
+      const stepDmg = Math.ceil(100 / boss.qs.length) + 4;
+      let answered = false;
+
+      function handleBossAns(chosen) {
+        if (answered) return;
+        answered = true;
+        stopBossTimer();
+        const btns = box.querySelectorAll('[data-boi]');
+        if (chosen === q.ans) {
+          boss.correct++; boss.combo++;
+          boss.bossHp = Math.max(0, boss.bossHp - stepDmg);
+          if (btns[chosen]) { btns[chosen].style.background = '#065f46'; btns[chosen].style.borderColor = '#34d399'; }
+          playProSfx(boss.combo >= 3 ? 'combo' : 'correct');
+        } else {
+          boss.combo = 0;
+          boss.youHp = Math.max(0, boss.youHp - 25);
+          if (chosen >= 0 && btns[chosen]) { btns[chosen].style.background = '#7f1d1d'; btns[chosen].style.borderColor = '#f87171'; }
+          if (btns[q.ans]) { btns[q.ans].style.background = '#065f46'; btns[q.ans].style.borderColor = '#34d399'; }
+          playProSfx('wrong');
+        }
+        const expEl = document.getElementById('bossExp');
+        expEl.innerHTML = `💡 ${q.exp}<br/><button type="button" class="btn-primary" id="bossNextQ" style="margin-top:9px;padding:9px;">Next Sawal →</button>`;
+        expEl.style.display = 'block';
+        document.getElementById('bossNextQ').addEventListener('click', () => { boss.idx++; renderBossQuestion(); });
+      }
+
+      box.querySelectorAll('[data-boi]').forEach(b => b.addEventListener('click', () => handleBossAns(Number(b.dataset.boi))));
+      boss.timer = setInterval(() => {
+        boss.timeLeft--;
+        document.getElementById('bossTimerTxt').textContent = `⏱️ ${boss.timeLeft}s`;
+        if (boss.timeLeft <= 0) handleBossAns(-1);
+      }, 1000);
+    }
+
+    document.getElementById('startMegaBossBtn').addEventListener('click', () => startBossFight('mega'));
+    document.getElementById('bossExitBtn').addEventListener('click', () => {
+      stopBossTimer();
+      document.getElementById('bossOverlay').classList.remove('show');
+    });
+
+    /* ================================================================
+       FOCUS TIMER + PDF BOOKSHELF + BACKUP + PWA INSTALL
+       ================================================================ */
+    let fTotal = 1500, fLeft = 1500, fRun = false, fInt = null, fDist = 0;
+    function drawFocus() {
+      document.getElementById('focusClock').textContent = `${String(Math.floor(fLeft / 60)).padStart(2, '0')}:${String(fLeft % 60).padStart(2, '0')}`;
+    }
+    document.querySelectorAll('[data-mins]').forEach(b => b.addEventListener('click', () => {
+      if (fRun) return;
+      fTotal = Number(b.dataset.mins) * 60; fLeft = fTotal;
+      document.querySelectorAll('[data-mins]').forEach(x => x.classList.toggle('active', x === b));
+      drawFocus();
+    }));
+    document.getElementById('focusStartBtn').addEventListener('click', () => {
+      const btn = document.getElementById('focusStartBtn');
+      if (fRun) { clearInterval(fInt); fRun = false; btn.textContent = '▶ Resume'; document.getElementById('focusStatusLbl').textContent = 'PAUSED'; return; }
+      fRun = true; btn.textContent = '⏸ Pause'; document.getElementById('focusStatusLbl').textContent = 'DEEP FOCUS ON';
+      fInt = setInterval(() => {
+        fLeft--; drawFocus();
+        if (fLeft % 60 === 0) { S.studyMinsByDay[todayISO()] = (S.studyMinsByDay[todayISO()] || 0) + 1; saveState(); }
+        if (fLeft <= 0) { clearInterval(fInt); fRun = false; btn.textContent = '▶ Start Focus'; addReward(40, 20); playProSfx('levelup'); showToast('🎉 Focus Session Complete! +40 XP!'); }
+      }, 1000);
+    });
+    document.getElementById('focusResetBtn').addEventListener('click', () => {
+      clearInterval(fInt); fRun = false; fLeft = fTotal; fDist = 0;
+      document.getElementById('distractBadge').textContent = 'Distractions: 0';
+      document.getElementById('focusStartBtn').textContent = '▶ Start Focus';
+      document.getElementById('focusStatusLbl').textContent = 'READY TO GRIND'; drawFocus();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && fRun) { fDist++; document.getElementById('distractBadge').textContent = `Distractions: ${fDist}`; }
+    });
+    document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-snd]').forEach(x => x.classList.toggle('active', x === b));
+      startAmbient(b.dataset.snd);
+    }));
+
+    // PDF Bookshelf (IndexedDB)
+    const PDF_DB = 'MPPGCLProPdfDB';
+    function openPdfDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(PDF_DB, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('books')) req.result.createObjectStore('books', { keyPath: 'id' }); };
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+      });
+    }
+    async function getAllPdfs() {
+      try { const db = await openPdfDB(); return await new Promise((r, j) => { const q = db.transaction('books', 'readonly').objectStore('books').getAll(); q.onsuccess = () => r(q.result || []); q.onerror = () => j(q.error); }); } catch (e) { return []; }
+    }
+    async function putPdf(obj) { const db = await openPdfDB(); return new Promise((r, j) => { const tx = db.transaction('books', 'readwrite'); tx.objectStore('books').put(obj); tx.oncomplete = r; tx.onerror = () => j(tx.error); }); }
+    async function delPdf(id) { const db = await openPdfDB(); return new Promise((r, j) => { const tx = db.transaction('books', 'readwrite'); tx.objectStore('books').delete(id); tx.oncomplete = r; tx.onerror = () => j(tx.error); }); }
+    function ensurePdfJs() {
+      return new Promise((res, rej) => {
+        if (window.pdfjsLib) return res(window.pdfjsLib);
+        const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
+        s.onerror = rej; document.head.appendChild(s);
+      });
+    }
+    async function renderBooksList() {
+      const list = await getAllPdfs();
+      const el = document.getElementById('myBooksList');
+      el.innerHTML = list.length ? list.map(b => `
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;">
+          <div style="min-width:0;cursor:pointer;flex:1;" data-opdf="${b.id}">
+            <div style="font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📕 ${b.name}</div>
+            <div style="font-size:11px;color:var(--muted);">Page ${b.lastPage || 1} • ${(b.size / 1048576).toFixed(1)} MB</div>
+          </div>
+          <button type="button" class="btn-secondary" style="width:auto;padding:7px 10px;color:#f87171;" data-dpdf="${b.id}">🗑️</button>
+        </div>`).join('') : '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Abhi koi extra PDF add nahi hai.</div>';
+      el.querySelectorAll('[data-opdf]').forEach(d => d.addEventListener('click', () => openPdf(d.dataset.opdf)));
+      el.querySelectorAll('[data-dpdf]').forEach(b => b.addEventListener('click', async () => { await delPdf(b.dataset.dpdf); renderBooksList(); showToast('PDF hata di gayi'); }));
+    }
+    const pdfIn = document.getElementById('pdfFileInput');
+    document.getElementById('addPdfBtn').addEventListener('click', () => pdfIn.click());
+    pdfIn.addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      showToast('PDF save ho rahi hai...');
+      await putPdf({ id: 'pdf_' + Date.now(), name: f.name, size: f.size, data: await f.arrayBuffer(), lastPage: 1 });
+      pdfIn.value = ''; renderBooksList(); showToast('📕 PDF Offline save ho gayi!');
+    });
+    async function openPdf(id) {
+      try {
+        showToast('Kitab khul rahi hai...');
+        const lib = await ensurePdfJs();
+        const bk = (await getAllPdfs()).find(x => x.id === id); if (!bk) return;
+        curPdfId = bk.id; curPdfDoc = await lib.getDocument({ data: bk.data.slice(0) }).promise;
+        readerMode = 'pdf'; totalPages = curPdfDoc.numPages; curPage = Math.min(totalPages, Math.max(1, bk.lastPage || 1));
+        document.getElementById('bkTopTitle').textContent = bk.name;
+        document.getElementById('bkSpeakBtn').style.display = 'none';
+        document.getElementById('bkNoteBtn').style.display = 'none';
+        document.getElementById('bkMarkBtn').style.display = 'none';
+        bookOverlay.classList.add('show'); renderBookPage(null);
+      } catch (e) { showToast('Pehli baar PDF kholne ke liye net ON rakhein'); }
+    }
+    async function renderPdfPage() {
+      if (!curPdfDoc) return;
+      document.getElementById('pgIndicator').textContent = `Panna ${curPage} / ${totalPages}`;
+      document.getElementById('pgPrevBtn').disabled = (curPage <= 1);
+      document.getElementById('pgNextBtn').disabled = (curPage >= totalPages);
+      bookPageEl.innerHTML = '<div id="pdfCanvasWrap"><canvas id="pdfCanvas"></canvas></div>';
+      const page = await curPdfDoc.getPage(curPage);
+      const c = document.getElementById('pdfCanvas'), ctx = c.getContext('2d');
+      const un = page.getViewport({ scale: 1 });
+      const tw = Math.min(bookPageEl.clientWidth - 36, 620);
+      const vp = page.getViewport({ scale: (tw / un.width) * Math.min(window.devicePixelRatio || 1, 2) });
+      c.width = vp.width; c.height = vp.height; c.style.width = tw + 'px';
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const bk = (await getAllPdfs()).find(x => x.id === curPdfId);
+      if (bk) { bk.lastPage = curPage; putPdf(bk); }
+    }
+
+    // Backup & Restore
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = u; a.download = `mppgcl-pro-backup-${todayISO()}.json`; a.click(); URL.revokeObjectURL(u);
+      showToast('Backup save ho gaya 🛡️');
+    });
+    const impIn = document.getElementById('importBackupFile');
+    document.getElementById('importBackupBtn').addEventListener('click', () => impIn.click());
+    impIn.addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { const d = JSON.parse(r.result); if (d && d.topics) { S = { ...S, ...d }; saveState(); updateHeader(); renderReels(); renderCoach(); renderSyllabus(); showToast('Backup restore ho gaya ✅'); } } catch (err) { showToast('Galat backup file'); }
+        impIn.value = '';
+      };
+      r.readAsText(f);
+    });
+
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    let dp = null;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; document.getElementById('installBanner').classList.add('show'); });
+    document.getElementById('installBtn').addEventListener('click', async () => { if (!dp) return; dp.prompt(); await dp.userChoice; document.getElementById('installBanner').classList.remove('show'); dp = null; });
+
+    // Boot
+    updateHeader();
+    renderReels();
+    renderCoach();
+    renderSyllabus();
+  })();
+  </script>
+</body>
+</html>
